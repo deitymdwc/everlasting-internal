@@ -1,4 +1,4 @@
-[Powered by Andromeda Hack](https://andromeda.buzz/)
+Dota 2 EverBoost
+pizdec
 
-<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/9bc5fe8b-c788-49ed-8de0-ac43e026c0ab" />
-<img width="1600" height="900" alt="image" src="https://github.com/user-attachments/assets/bf9506b6-dd6a-4617-9f37-ed4d7a55302d" />
+<img width="495" height="275" alt="image" src="https://i.imgur.com/GWG3paz.jpeg" />
