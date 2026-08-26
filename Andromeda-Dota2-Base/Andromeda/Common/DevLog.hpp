@@ -1,0 +1,40 @@
+#pragma once
+
+#include "Common.hpp"
+
+#include <stdio.h>
+#include <mutex>
+
+class CDevLog final
+{
+public:
+	auto Init() -> void;
+	auto Destroy() -> void;
+
+public:
+	auto AddLog( const char* fmt , ... ) -> void;
+
+private:
+
+#if ENABLE_CONSOLE_DEBUG == 1
+	FILE* COutputHandle = nullptr;
+	FILE* CErrorHandle = nullptr;
+#endif
+
+public:
+	HANDLE hLogFile = INVALID_HANDLE_VALUE;
+
+private:
+	std::recursive_mutex m_Lock;
+};
+
+auto GetDevLog() -> CDevLog*;
+
+#if defined( _MSVC_TRADITIONAL ) && _MSVC_TRADITIONAL
+	// Traditional MSVC preprocessor drops the comma before an empty __VA_ARGS__
+	#define DEV_LOG( fmt , ... ) \
+		GetDevLog()->AddLog( XorStr( fmt ) , __VA_ARGS__ )
+#else
+	#define DEV_LOG( fmt , ... ) \
+		GetDevLog()->AddLog( XorStr( fmt ) __VA_OPT__( , ) __VA_ARGS__ )
+#endif
