@@ -67,7 +67,7 @@ auto CAndromedaClient::OnRender() -> void
 	GetLastHitIndicator()->OnDraw();
 	GetVisibleByEnemy()->OnDraw();
 
-	const bool bMenuVisible = GetAndromedaGUI()->IsVisible() || GetAndromedaMenu()->m_fAlpha > 0.f;
+	const bool bMenuVisible = GetAndromedaGUI()->IsVisible() || GetAndromedaMenu()->m_fMenuAlpha > 0.f;
 
 	if ( bMenuVisible )
 		GetAndromedaMenu()->OnRenderMenu();

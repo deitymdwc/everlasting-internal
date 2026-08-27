@@ -10,7 +10,7 @@ public:
 
 private:
 	static constexpr uint32_t CONFIG_MAGIC = 0x45484346;
-	static constexpr uint32_t CONFIG_VERSION = 1;
+	static constexpr uint32_t CONFIG_VERSION = 2;
 };
 
 auto GetConfig() -> CConfig*;

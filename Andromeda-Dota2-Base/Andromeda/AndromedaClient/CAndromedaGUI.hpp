@@ -4,6 +4,7 @@
 #include <d3d11.h>
 
 #include <ImGui/imgui.h>
+#include <ImGui/imgui_internal.h>
 #include <ImGui/Misc/freetype/imgui_freetype.h>
 
 class IAndromedaGUI
@@ -27,35 +28,24 @@ public:
 public:
 	auto InitFont() -> void;
 
-private:
-	auto SetIndigoStyle() -> void;
-	auto SetVermillionStyle() -> void;
-	auto SetClassicSteamStyle() -> void;
-
+public:
 	enum EAndromedaGuiStyle_t : uint32_t
 	{
-		ANDROMEDA_GUI_STYLE_INDIGO,
-		ANDROMEDA_GUI_STYLE_VERMILLION,
-		ANDROMEDA_GUI_STYLE_CLASSIC_STEAM,
-		ANDROMEDA_GUI_STYLE_CUSTOM,
+		ANDROMEDA_GUI_STYLE_DEFAULT = 0,
+		ANDROMEDA_GUI_STYLE_ASTOLFO = 1,
 	};
 
 private:
-	auto SetCustomStyle() -> void;
+	auto SetDefaultStyle() -> void;
+	auto SetAstolfoStyle() -> void;
+	auto UpdateAnimatedStyle() -> void;
 
 public:
 	auto UpdateStyle() -> void;
 
 public:
-	virtual bool IsVisible() override
-	{
-		return m_bVisible;
-	}
-
-	virtual bool IsInited() override
-	{
-		return m_bInit;
-	}
+	virtual bool IsVisible() override { return m_bVisible; }
+	virtual bool IsInited() override { return m_bInit; }
 
 public:
 	virtual void OnPresent( IDXGISwapChain* pSwapChain ) override;
@@ -71,20 +61,15 @@ public:
 public:
 	auto GetDevice() -> ID3D11Device* { return m_pDevice; }
 	auto GetDeviceContext() -> ID3D11DeviceContext* { return m_pDeviceContext; }
-
-public:
 	auto ClearRenderTargetView() -> void;
 
 private:
 	ID3D11Device* m_pDevice = nullptr;
 	ID3D11DeviceContext* m_pDeviceContext = nullptr;
 	ID3D11RenderTargetView* m_pRenderTargetView = nullptr;
-	ID3D11RenderTargetView* m_pMainRenderTarget = nullptr;
 
 private:
 	ImGuiContext* m_pImGuiContext = nullptr;
-
-private:
 	std::string m_GuiFile;
 
 public:
@@ -99,7 +84,7 @@ public:
 	bool m_bVisible = false;
 
 private:
-	ImVec2 m_vecMousePosSave;
+	ImVec2 m_vecMousePosSave{};
 
 private:
 	struct FreeTypeBuild
@@ -109,7 +94,7 @@ private:
 
 		bool WantRebuild = true;
 		float RasterizerMultiply = 1.0f;
-		unsigned int FreeTypeBuilderFlags = ImGuiFreeTypeBuilderFlags_ForceAutoHint | ImGuiFreeTypeBuilderFlags_MonoHinting;
+		unsigned int FreeTypeBuilderFlags = ImGuiFreeTypeBuilderFlags_LightHinting;
 
 		bool PreNewFrame();
 		void ResetBuildFont() { WantRebuild = true; };

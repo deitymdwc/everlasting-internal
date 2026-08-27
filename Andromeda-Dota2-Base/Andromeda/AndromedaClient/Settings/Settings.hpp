@@ -18,6 +18,7 @@ namespace Settings
 	namespace Misc
 	{
 		inline auto Picture = 0;
+		inline auto Theme = 0;
 	}
 	namespace Menu
 	{

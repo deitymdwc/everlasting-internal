@@ -23,7 +23,7 @@ auto CConfig::Load() -> void
 	fread( &magic , sizeof( uint32_t ) , 1 , pFile );
 	fread( &version , sizeof( uint32_t ) , 1 , pFile );
 
-	if ( magic != CONFIG_MAGIC || version != CONFIG_VERSION )
+	if ( magic != CONFIG_MAGIC || ( version != 1 && version != CONFIG_VERSION ) )
 	{
 		fclose( pFile );
 		return;
@@ -35,6 +35,12 @@ auto CConfig::Load() -> void
 	fread( &Settings::Visual::HPManaIndicator , sizeof( bool ) , 1 , pFile );
 	fread( &Settings::Visual::VisibleByEnemy , sizeof( bool ) , 1 , pFile );
 	fread( &Settings::Misc::Picture , sizeof( int ) , 1 , pFile );
+
+	if ( version >= 2 )
+		fread( &Settings::Misc::Theme , sizeof( int ) , 1 , pFile );
+
+	if ( Settings::Misc::Theme < 0 || Settings::Misc::Theme > 1 )
+		Settings::Misc::Theme = 0;
 
 	fclose( pFile );
 }
@@ -63,6 +69,7 @@ auto CConfig::Save() -> void
 	fwrite( &Settings::Visual::HPManaIndicator , sizeof( bool ) , 1 , pFile );
 	fwrite( &Settings::Visual::VisibleByEnemy , sizeof( bool ) , 1 , pFile );
 	fwrite( &Settings::Misc::Picture , sizeof( int ) , 1 , pFile );
+	fwrite( &Settings::Misc::Theme , sizeof( int ) , 1 , pFile );
 
 	fclose( pFile );
 }
